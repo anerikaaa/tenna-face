@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tenna Face</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">
+</head>
+
+<body>
+
+    <img id="face" src="animations/idle.gif">
+
+<video
+    id="faceVideo"
+    autoplay
+    muted
+    loop
+    playsinline
+    style="display:none;">
+</video>
+
+    <div id="controls">
+        <button onclick="changeFace('animations/idle.gif')">Idle</button>
+        <button onclick="changeFace('animations/talk.mp4')">Talk</button>
+        <button onclick="changeFace('animations/tenna_angry.gif')">Angry</button>
+        <button onclick="changeFace('animations/tenna_sad.gif')">Sad</button>
+        <button onclick="changeFace('animations/tenna_blush.gif')">Blush</button>
+        <button onclick="changeFace('animations/tenna_whisper.gif')">Whisper</button>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+<button onclick="faceVideo.play()">PLAY</button>
