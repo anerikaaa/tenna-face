@@ -9,28 +9,22 @@
 
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#000000">
+
+    <meta name="theme-color" content="#000000">
 </head>
-<script>
-if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js");
-    });
-}
-</script>
 
 <body>
 
     <img id="face" src="animations/idle.gif">
 
-<video
-    id="faceVideo"
-    autoplay
-    muted
-    loop
-    playsinline
-    style="display:none;">
-</video>
+    <video
+        id="faceVideo"
+        autoplay
+        muted
+        loop
+        playsinline
+        style="display:none;">
+    </video>
 
     <div id="controls">
         <button onclick="changeFace('animations/idle.gif')">Idle</button>
@@ -43,6 +37,23 @@ if ("serviceWorker" in navigator) {
 
     <script src="script.js"></script>
 
+    <script>
+        if ("serviceWorker" in navigator) {
+
+            window.addEventListener("load", () => {
+
+                navigator.serviceWorker.register("./sw.js")
+                    .then(() => {
+                        console.log("Tenna Service Worker установлен!");
+                    })
+                    .catch(error => {
+                        console.error("Ошибка Service Worker:", error);
+                    });
+
+            });
+
+        }
+    </script>
+
 </body>
 </html>
-<button onclick="faceVideo.play()">PLAY</button>
